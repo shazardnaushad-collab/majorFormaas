@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing & Event Support Request Form — Shape Real Estate</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --gold:#B8965A;--gold-lt:#F5EDD8;--gold-dk:#8B6E3A;
+    --navy:#1A2340;--navy-lt:#2A3555;
+    --bg:#F4F3F0;--surface:#ffffff;--surface2:#F8F7F5;
+    --bd:#E2DDD6;--bd2:#C8C2B8;
+    --t1:#1A1917;--t2:#6B6560;--t3:#9C9790;
+    --green-bg:#EAF3DE;--green-txt:#3B6D11;
+    --amber-bg:#FAEEDA;--amber-txt:#BA7517;
+    --red-bg:#FCEBEB;--red-txt:#A32D2D;
+    --blue-bg:#E6F1FB;--blue-txt:#185FA5;
+    --r:8px;--rl:12px;--rxl:16px
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg:#0F0F0E;--surface:#1C1B19;--surface2:#232220;
+      --bd:#2E2C28;--bd2:#3D3A35;
+      --t1:#F0EDE8;--t2:#9C9790;--t3:#5A5752;
+      --gold-lt:#2A2318;--gold-dk:#D4AA6E
+    }
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.5;min-height:100vh;padding:1.5rem 1rem 4rem}
+  .wrap{max-width:720px;margin:0 auto}
+
+  /* HEADER */
+  .hdr{background:var(--navy);color:#fff;padding:2rem 2rem 1.5rem;border-radius:var(--rxl);margin-bottom:1.25rem;position:relative;overflow:hidden}
+  .hdr::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgba(184,150,90,0.1);pointer-events:none}
+  .hdr::after{content:'';position:absolute;bottom:-70px;left:-40px;width:160px;height:160px;border-radius:50%;background:rgba(184,150,90,0.06);pointer-events:none}
+  .logo-row{display:flex;align-items:center;gap:12px;margin-bottom:1.1rem;position:relative;z-index:1}
+  .logo{width:44px;height:44px;background:var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;color:#fff;letter-spacing:1px;flex-shrink:0}
+  .co-name{font-size:18px;font-weight:700;letter-spacing:3px;color:#fff}
+  .co-tag{font-size:10px;opacity:.45;letter-spacing:2px;color:#fff;margin-top:2px;text-transform:uppercase}
+  .hdr-meta{margin-left:auto;text-align:right}
+  .hdr-meta span{display:block;font-size:10px;opacity:.4;color:#fff;letter-spacing:.5px}
+  .hdr h1{font-size:17px;font-weight:600;color:#fff;margin-bottom:4px;position:relative;z-index:1}
+  .hdr-sub{font-size:12px;opacity:.5;color:#fff;position:relative;z-index:1}
+  .req-star{color:#FAC775}
+  .prog-wrap{margin-top:1.5rem;position:relative;z-index:1}
+  .prog-bar{height:3px;background:rgba(255,255,255,0.12);border-radius:2px;overflow:hidden}
+  .prog-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+  .prog-meta{display:flex;justify-content:space-between;margin-top:6px}
+  .prog-label{font-size:11px;opacity:.5;color:#fff}
+
+  /* STEP DOTS */
+  .step-dots{display:flex;gap:6px;margin-bottom:1.25rem}
+  .sd{flex:1;height:3px;background:var(--bd);border-radius:2px;transition:background .3s}
+  .sd.done{background:var(--navy)}
+  .sd.active{background:var(--gold)}
+
+  /* PAGES */
+  .page{display:none}
+  .page.active{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* CARD */
+  .card{background:var(--surface);border:1px solid var(--bd);border-radius:var(--rl);padding:1.5rem;margin-bottom:1rem}
+  .card-hd{font-size:15px;font-weight:600;color:var(--t1);margin-bottom:1.25rem;display:flex;align-items:center;gap:9px}
+  .card-hd i{font-size:20px;color:var(--gold)}
+  .sec-lbl{font-size:11px;font-weight:600;color:var(--gold-dk);text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid var(--bd)}
+
+  /* FORM FIELDS */
+  .f{margin-bottom:1rem}
+  .f label{display:block;font-size:13px;color:var(--t2);margin-bottom:5px;font-weight:500}
+  .req{color:#E24B4A;margin-left:2px}
+  .f input[type=text],.f input[type=date],.f input[type=time],.f input[type=number],
+  .f input[type=tel],.f input[type=email],.f select,.f textarea{
+    width:100%;font-size:14px;padding:9px 13px;border:1px solid var(--bd);border-radius:var(--r);
+    background:var(--surface2);color:var(--t1);outline:none;transition:border-color .2s,box-shadow .2s;
+    font-family:inherit;appearance:none;-webkit-appearance:none
+  }
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,150,90,0.12)}
+  .f textarea{resize:vertical;min-height:80px;line-height:1.6}
+  .f select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B6560' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+  .f input[type=number]{max-width:120px}
+  .f input.full{max-width:100%}
+  .inline-note{font-size:11px;color:var(--t3);margin-top:4px;font-style:italic}
+  .char-count{font-size:11px;color:var(--t3);text-align:right;margin-top:3px}
+
+  /* GRID ROWS */
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media(max-width:520px){.row2,.row3{grid-template-columns:1fr}}
+
+  /* TYPE CARDS */
+  .type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:10px;margin-top:8px}
+  .tc{border:1.5px solid var(--bd);border-radius:var(--rl);padding:1.1rem .8rem;cursor:pointer;text-align:center;transition:all .2s;background:var(--surface);user-select:none}
+  .tc:hover{border-color:var(--gold);background:var(--gold-lt);transform:translateY(-1px)}
+  .tc.sel{border-color:var(--gold);background:var(--gold-lt)}
+  .tc i{font-size:24px;color:var(--gold);display:block;margin-bottom:8px}
+  .tc-name{font-size:13px;font-weight:600;color:var(--t1);display:block;margin-bottom:3px}
+  .tc-note{font-size:11px;color:var(--t2)}
+
+  /* RADIO BUTTONS */
+  .rg{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px}
+  .rb{border:1px solid var(--bd);border-radius:var(--r);padding:7px 15px;font-size:13px;cursor:pointer;background:var(--surface2);color:var(--t2);transition:all .2s;user-select:none;font-weight:500}
+  .rb:hover,.rb.sel{border-color:var(--gold);background:var(--gold-lt);color:var(--gold-dk)}
+
+  /* CHECKBOXES */
+  .cg{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px}
+  .ci{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--t2);cursor:pointer;padding:6px 11px;border:1px solid var(--bd);border-radius:var(--r);background:var(--surface2);transition:border-color .2s;user-select:none;font-weight:500}
+  .ci:hover{border-color:var(--gold);color:var(--t1)}
+  .ci input[type=checkbox]{accent-color:var(--gold);width:14px;height:14px;cursor:pointer;flex-shrink:0}
+
+  /* UPLOAD */
+  .up{border:1.5px dashed var(--bd2);border-radius:var(--r);padding:1.25rem;text-align:center;cursor:pointer;transition:all .2s;background:var(--surface2)}
+  .up:hover{border-color:var(--gold);background:var(--gold-lt)}
+  .up i{font-size:24px;color:var(--t3);display:block;margin-bottom:6px}
+  .up-txt{font-size:13px;color:var(--t2);line-height:1.6}
+  .up-file{font-size:12px;color:var(--gold);margin-top:5px;font-weight:600}
+
+  /* CONDITIONAL */
+  .cond{display:none}
+  .cond.show{display:block}
+
+  /* SUBSECTIONS */
+  .sub{background:var(--surface2);border:1px solid var(--bd);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem}
+  .sub-hd{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:1rem;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .sub-hd i{color:var(--gold);font-size:17px}
+
+  /* BADGES */
+  .badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:6px;font-weight:600;margin-left:3px}
+  .badge-gold{background:var(--gold-lt);color:var(--gold-dk)}
+  .badge-warn{background:var(--amber-bg);color:var(--amber-txt)}
+  .badge-vip{background:#F0EBF8;color:#6B3FA0}
+
+  /* KIT BOXES */
+  .kit{background:var(--surface);border:1px solid var(--bd);border-radius:var(--r);padding:1.1rem;margin-bottom:.75rem}
+  .kit-hd{font-size:14px;font-weight:600;color:var(--t1);margin-bottom:3px}
+  .kit-items{font-size:12px;color:var(--t2);margin-bottom:10px;line-height:1.7}
+
+  /* NOTE */
+  .note{font-size:13px;color:var(--gold-dk);background:var(--gold-lt);border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 var(--r) var(--r) 0;margin-bottom:1.1rem;line-height:1.6}
+  .warn-note{font-size:13px;background:var(--amber-bg);border-left:3px solid #EF9F27;padding:10px 14px;border-radius:0 var(--r) var(--r) 0;color:#633806;margin-bottom:1.1rem;line-height:1.6;display:flex;align-items:flex-start;gap:8px}
+  .warn-note i{font-size:15px;flex-shrink:0;margin-top:1px}
+
+  /* DIVIDER */
+  .divider{height:1px;background:var(--bd);margin:1.25rem 0}
+
+  /* BUTTONS */
+  .btn-row{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--bd2);background:var(--surface2);color:var(--t1);transition:all .2s;font-family:inherit;text-decoration:none}
+  .btn:hover{background:var(--surface);border-color:var(--gold)}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+  .btn-p{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn-p:hover{background:var(--navy-lt);border-color:var(--navy-lt)}
+  .btn-g{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .btn-g:hover{background:var(--gold-dk);border-color:var(--gold-dk)}
+
+  /* SUMMARY TABLE */
+  .sum-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 0;border-bottom:1px solid var(--bd)}
+  .sum-row:last-child{border-bottom:none}
+  .sum-lbl{color:var(--t2);font-weight:500}
+  .sum-val{font-weight:600;color:var(--t1);text-align:right}
+
+  /* STATUS PILLS */
+  .pill{font-size:11px;padding:3px 11px;border-radius:20px;font-weight:600;display:inline-block}
+  .pill-pend{background:var(--amber-bg);color:var(--amber-txt)}
+  .pill-appr{background:var(--green-bg);color:var(--green-txt)}
+  .pill-prog{background:var(--blue-bg);color:var(--blue-txt)}
+
+  /* STATUS TRACKER */
+  .tracker{display:flex;gap:4px;margin:1rem 0;overflow-x:auto;padding-bottom:4px}
+  .ts{flex:1;min-width:90px;text-align:center;padding:8px 6px;border-radius:var(--r);background:var(--surface2);border:1px solid var(--bd);font-size:11px;font-weight:600;color:var(--t3);transition:all .3s}
+  .ts i{display:block;font-size:15px;margin-bottom:4px}
+  .ts.active-ts{background:var(--gold-lt);border-color:var(--gold);color:var(--gold-dk)}
+
+  /* APPROVAL FLOW */
+  .flow{display:flex;flex-direction:column;gap:7px;margin:1rem 0}
+  .flow-item{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;background:var(--surface2);border-radius:var(--r);border:1px solid var(--bd)}
+  .fd{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:1px}
+  .fd-pend{background:var(--gold-lt);color:var(--gold-dk)}
+  .fd-done{background:var(--green-bg);color:var(--green-txt)}
+  .fd-wait{background:var(--surface);color:var(--t3);border:1px solid var(--bd)}
+  .flow-txt{font-size:13px;color:var(--t2);line-height:1.5}
+  .flow-txt b{color:var(--t1);font-weight:600;display:block;margin-bottom:2px}
+  .flow-txt small{font-size:11px}
+
+  /* STAT CARDS */
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:1rem 0}
+  .stat-card{background:var(--surface2);border-radius:var(--r);padding:1rem;text-align:center;border:1px solid var(--bd)}
+  .stat-label{font-size:11px;color:var(--t2);margin-bottom:5px;font-weight:500}
+  .stat-val{font-size:16px;font-weight:700;color:var(--t1)}
+
+  /* THANK YOU */
+  .ty{text-align:center;padding:2.5rem 1.5rem}
+  .ty .check-icon{width:64px;height:64px;border-radius:50%;background:var(--gold-lt);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+  .ty .check-icon i{font-size:32px;color:var(--gold)}
+  .ty h2{font-size:22px;font-weight:700;margin-bottom:8px}
+  .ty p{color:var(--t2);font-size:14px;margin-bottom:6px;line-height:1.6}
+  .ref-box{background:var(--gold-lt);border:1.5px solid var(--gold);border-radius:var(--r);padding:12px 24px;display:inline-block;margin:14px 0;font-size:15px;color:var(--gold-dk);font-weight:700;letter-spacing:.5px}
+
+  /* ERR */
+  .err-msg{font-size:12px;color:#E24B4A;margin-top:5px;display:none}
+  .err-msg.show{display:block}
+
+  /* FOOTER */
+  .form-footer{text-align:center;margin-top:2rem;font-size:12px;color:var(--t3)}
+  .form-footer a{color:var(--gold);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ══════════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════════ -->
+<div class="hdr">
+  <div class="logo-row">
+    <div class="logo">S</div>
+    <div>
+      <div class="co-name">SHAPE</div>
+      <div class="co-tag">Real Estate Development</div>
+    </div>
+    <div class="hdr-meta">
+      <span>Internal Use Only</span>
+      <span>Dubai, UAE</span>
+    </div>
+  </div>
+  <h1>Marketing & Event Support Request Form</h1>
+  <div class="hdr-sub">Submit your request &nbsp;·&nbsp; Fields marked <span class="req-star">*</span> are required</div>
+  <div class="prog-wrap">
+    <div class="prog-bar"><div class="prog-fill" id="prog" style="width:25%"></div></div>
+    <div class="prog-meta">
+      <span class="prog-label" id="pLabel">Step 1 of 4 — Request type</span>
+      <span class="prog-label" id="pPct">25%</span>
+    </div>
+  </div>
+</div>
+
+<div class="step-dots">
+  <div class="sd active" id="sd1"></div>
+  <div class="sd" id="sd2"></div>
+  <div class="sd" id="sd3"></div>
+  <div class="sd" id="sd4"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 1 — REQUEST TYPE
+══════════════════════════════════════════════════ -->
+<div class="page active" id="p1">
+  <div class="card">
+    <div class="card-hd"><i class="ti ti-layout-grid"></i>Select the type of support required<span class="req">*</span></div>
+    <div class="note">Choose one category. Only the relevant fields will be shown in the next step.</div>
+    <div class="type-grid" id="tg">
+      <div class="tc" onclick="selType(this,'breakfast')">
+        <i class="ti ti-coffee"></i>
+        <span class="tc-name">Business Breakfast</span>
+        <span class="tc-note">Event coordination</span>
+      </div>
+      <div class="tc" onclick="selType(this,'gifts')">
+        <i class="ti ti-gift"></i>
+        <span class="tc-name">Gifts</span>
+        <span class="tc-note">Broker & client kits</span>
+      </div>
+      <div class="tc" onclick="selType(this,'roadshow')">
+        <i class="ti ti-map-2"></i>
+        <span class="tc-name">Road Shows</span>
+        <span class="tc-note">RAK · UAE · International</span>
+      </div>
+      <div class="tc" onclick="selType(this,'seasonal')">
+        <i class="ti ti-snowflake"></i>
+        <span class="tc-name">Seasonal Gifts</span>
+        <span class="tc-note">Occasions & holidays</span>
+      </div>
+      <div class="tc" onclick="selType(this,'media')">
+        <i class="ti ti-camera"></i>
+        <span class="tc-name">Photo / Video</span>
+        <span class="tc-note">Shoot coordination</span>
+      </div>
+    </div>
+    <div class="err-msg show" id="typeErr">Please select a request type to continue.</div>
+  </div>
+  <div class="btn-row">
+    <span style="font-size:12px;color:var(--t3)">Shape Real Estate &nbsp;·&nbsp; Internal staff portal</span>
+    <button class="btn btn-p" onclick="goP(2)" id="nb1" disabled><span>Continue</span><i class="ti ti-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 2 — DETAILS
+══════════════════════════════════════════════════ -->
+<div class="page" id="p2">
+
+  <!-- ─── BUSINESS BREAKFAST ─── -->
+  <div class="cond" id="s-breakfast">
+    <div class="card">
+      <div class="card-hd"><i class="ti ti-coffee"></i>Business Breakfast Request</div>
+      <div class="sec-lbl">Event details</div>
+      <div class="row2">
+        <div class="f"><label>Event date<span class="req">*</span></label><input type="date" id="b-date"></div>
+        <div class="f"><label>Start time<span class="req">*</span></label><input type="time" id="b-time"></div>
+      </div>
+      <div class="f"><label>Company name<span class="req">*</span></label><input type="text" class="full" placeholder="Enter company name"></div>
+      <div class="f">
+        <label>Event location<span class="req">*</span></label>
+        <div class="rg" id="rg-loc">
+          <div class="rb" onclick="selR('rg-loc',this);showEl('b-addr',this.textContent.trim()==='Outside')">Office</div>
+          <div class="rb" onclick="selR('rg-loc',this);showEl('b-addr',this.textContent.trim()==='Outside')">Outside</div>
+        </div>
+      </div>
+      <div class="cond" id="b-addr">
+        <div class="f"><label>Company address</label><input type="text" class="full" placeholder="Full address including area, city"></div>
+      </div>
+      <div class="f"><label>Company point of contact<span class="req">*</span></label><input type="text" class="full" placeholder="Name and phone / email"></div>
+      <div class="f">
+        <label>Upload confirmation proof</label>
+        <div class="up" onclick="trigUp(this)">
+          <i class="ti ti-upload"></i>
+          <div class="up-txt">Click to upload — Image or PDF<br><small>WhatsApp screenshot or email confirmation accepted</small></div>
+          <div class="up-file" id="uf-b"></div>
+          <input type="file" accept="image/*,.pdf" style="display:none" onchange="showFile(this,'uf-b')">
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="sec-lbl">Gifts & marketing materials</div>
+      <div class="f">
+        <label>Are gifts required?<span class="req">*</span></label>
+        <div class="rg" id="rg-bGift">
+          <div class="rb" onclick="selR('rg-bGift',this);showEl('b-giftSec',true)">Yes</div>
+          <div class="rb" onclick="selR('rg-bGift',this);showEl('b-giftSec',false)">No</div>
+        </div>
+      </div>
+      <div class="cond" id="b-giftSec">
+        <div class="f"><label>Number of gifts required</label><input type="number" min="1" placeholder="0"></div>
+      </div>
+      <div class="f">
+        <label>Marketing materials required</label>
+        <div class="cg">
+          <label class="ci"><input type="checkbox"> Fact sheet</label>
+          <label class="ci"><input type="checkbox"> Brochures</label>
+          <label class="ci"><input type="checkbox"> Branded mugs</label>
+          <label class="ci"><input type="checkbox"> Branded pens</label>
+          <label class="ci"><input type="checkbox"> Candles</label>
+          <label class="ci"><input type="checkbox"> Power bank <span class="badge badge-vip">VIP only</span></label>
+          <label class="ci"><input type="checkbox"> Chocolate boxes <span class="badge badge-vip">VIP only</span></label>
+          <label class="ci"><input type="checkbox"> Coffee table book</label>
+          <label class="ci"><input type="checkbox"> Major map <span class="badge badge-gold">1 per company</span></label>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="sec-lbl">Media coverage</div>
+      <div class="row2">
+        <div class="f">
+          <label>Photographer required?</label>
+          <div class="rg" id="rg-bPhoto">
+            <div class="rb" onclick="selR('rg-bPhoto',this)">Yes</div>
+            <div class="rb" onclick="selR('rg-bPhoto',this)">No</div>
+          </div>
+        </div>
+        <div class="f">
+          <label>Videographer required?</label>
+          <div class="rg" id="rg-bVideo">
+            <div class="rb" onclick="selR('rg-bVideo',this)">Yes</div>
+            <div class="rb" onclick="selR('rg-bVideo',this)">No</div>
+          </div>
+        </div>
+      </div>
+      <div class="f">
+        <label>Special instructions / notes</label>
+        <textarea placeholder="Any additional details for the marketing team..." maxlength="500" oninput="updChar(this,'bc-cc')"></textarea>
+        <div class="char-count" id="bc-cc">0 / 500</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── GIFTS ─── -->
+  <div class="cond" id="s-gifts">
+    <div class="card">
+      <div class="card-hd"><i class="ti ti-gift"></i>Gift Request</div>
+      <div class="sec-lbl">Request details</div>
+      <div class="row2">
+        <div class="f"><label>Request date<span class="req">*</span></label><input type="date"></div>
+        <div class="f"><label>Company name<span class="req">*</span></label><input type="text" class="full" placeholder="Company name"></div>
+      </div>
+
+      <div class="sec-lbl" style="margin-top:1.25rem">Gift kits</div>
+      <div class="kit">
+        <div class="kit-hd">Generic / New broker kit</div>
+        <div class="kit-items">Factsheet &nbsp;·&nbsp; Booklet &nbsp;·&nbsp; Notebook &nbsp;·&nbsp; Pen &nbsp;·&nbsp; Candle &nbsp;·&nbsp; Mug</div>
+        <div class="f"><label>Quantity</label><input type="number" min="0" value="0"></div>
+      </div>
+      <div class="kit">
+        <div class="kit-hd">Managers kit</div>
+        <div class="kit-items">Factsheet &nbsp;·&nbsp; Booklet &nbsp;·&nbsp; Notebook &nbsp;·&nbsp; Pen &nbsp;·&nbsp; Candle &nbsp;·&nbsp; Mug &nbsp;·&nbsp; Power Bank &nbsp;·&nbsp; Gift Box</div>
+        <div class="f"><label>Quantity</label><input type="number" min="0" value="0"></div>
+      </div>
+      <div class="kit">
+        <div class="kit-hd">Owners kit</div>
+        <div class="kit-items">Factsheet &nbsp;·&nbsp; Booklet &nbsp;·&nbsp; Notebook &nbsp;·&nbsp; Pen with Box &nbsp;·&nbsp; Candle &nbsp;·&nbsp; Mug &nbsp;·&nbsp; Power Bank &nbsp;·&nbsp; Gift Box</div>
+        <div class="f"><label>Quantity</label><input type="number" min="0" value="0"></div>
+      </div>
+
+      <div class="sec-lbl" style="margin-top:1.25rem">Birthday gifts</div>
+      <div class="sub">
+        <div class="sub-hd"><i class="ti ti-cake"></i>Standard birthday gift — Flowers + Chocolate Box</div>
+        <div class="row2">
+          <div class="f"><label>Quantity</label><input type="number" min="0" value="0"></div>
+          <div class="f">
+            <label>Recipient gender</label>
+            <div class="rg" id="rg-gender">
+              <div class="rb" onclick="selR('rg-gender',this)">Male</div>
+              <div class="rb" onclick="selR('rg-gender',this)">Female</div>
+            </div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="f"><label>Recipient full name</label><input type="text" class="full" placeholder="Full name"></div>
+          <div class="f"><label>Recipient designation</label><input type="text" class="full" placeholder="Job title / role"></div>
+        </div>
+        <div class="f"><label>Special suggestion</label><textarea placeholder="Preferences, notes or dietary restrictions..."></textarea></div>
+      </div>
+
+      <div class="sec-lbl">Special gift request</div>
+      <div class="row2">
+        <div class="f"><label>Quantity</label><input type="number" min="0" value="0"></div>
+        <div class="f"><label>Gift suggestion</label><input type="text" class="full" placeholder="Describe the special gift"></div>
+      </div>
+      <div class="f"><label>Delivery address (if different from office)</label><input type="text" class="full" placeholder="Full delivery address"></div>
+      <div class="f"><label>Preferred delivery date</label><input type="date"></div>
+    </div>
+  </div>
+
+  <!-- ─── ROAD SHOW ─── -->
+  <div class="cond" id="s-roadshow">
+    <div class="card">
+      <div class="card-hd"><i class="ti ti-map-2"></i>Road Show Request</div>
+      <div class="warn-note"><i class="ti ti-alert-triangle"></i><span>Please observe the required advance notice timelines for each road show type. Late requests may not be fulfilled.</span></div>
+
+      <!-- A: RAK TOUR -->
+      <div class="sub">
+        <div class="sub-hd"><i class="ti ti-building-arch"></i>A — RAK Tour <span class="badge badge-warn">Inform 1 week prior</span></div>
+        <div class="row2">
+          <div class="f"><label>Date<span class="req">*</span></label><input type="date"></div>
+          <div class="f"><label>Pickup time</label><input type="time"></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label>Company name<span class="req">*</span></label><input type="text" class="full" placeholder="Company name"></div>
+          <div class="f"><label>Number of pax<span class="req">*</span></label><input type="number" min="1" placeholder="0"></div>
+        </div>
+        <div class="f">
+          <label>Upload confirmation proof</label>
+          <div class="up" onclick="trigUp(this)">
+            <i class="ti ti-upload"></i>
+            <div class="up-txt">Upload confirmation — Image or PDF</div>
+            <div class="up-file" id="uf-rak"></div>
+            <input type="file" accept="image/*,.pdf" style="display:none" onchange="showFile(this,'uf-rak')">
+          </div>
+        </div>
+        <div class="sec-lbl">Gift kits required</div>
+        <div class="row2">
+          <div class="f"><label>Generic kit quantity</label><input type="number" min="0" value="0"></div>
+          <div class="f"><label>Manager kit quantity</label><input type="number" min="0" value="0"></div>
+        </div>
+      </div>
+
+      <!-- B: UAE ROAD SHOW -->
+      <div class="sub">
+        <div class="sub-hd"><i class="ti ti-flag"></i>B — UAE Road Show <span class="badge badge-warn">Inform 3–4 weeks prior</span></div>
+        <div class="row2">
+          <div class="f"><label>Event date</label><input type="date"></div>
+          <div class="f"><label>Number of days</label><input type="number" min="1" placeholder="1"></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label>Venue</label><input type="text" class="full" placeholder="Venue name & city"></div>
+          <div class="f"><label>Partner company</label><input type="text" class="full" placeholder="Partner name"></div>
+        </div>
+        <div class="f"><label>Expected visitors per day</label><input type="number" min="0" placeholder="0"></div>
+        <div class="f">
+          <label>Upload confirmation proof</label>
+          <div class="up" onclick="trigUp(this)">
+            <i class="ti ti-upload"></i>
+            <div class="up-txt">Upload confirmation — Image or PDF</div>
+            <div class="up-file" id="uf-uae"></div>
+            <input type="file" accept="image/*,.pdf" style="display:none" onchange="showFile(this,'uf-uae')">
+          </div>
+        </div>
+        <div class="sec-lbl">Marketing materials</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="f"><label style="font-size:12px">Colbriview booklet qty</label><input type="number" min="0" value="0" class="full"></div>
+          <div class="f"><label style="font-size:12px">Colbriview factsheet qty</label><input type="number" min="0" value="0" class="full"></div>
+          <div class="f"><label style="font-size:12px">Colbriview book qty</label><input type="number" min="0" value="0" class="full"></div>
+          <div class="f"><label style="font-size:12px">Manta Bay booklet qty</label><input type="number" min="0" value="0" class="full"></div>
+          <div class="f"><label style="font-size:12px">Manta Bay factsheet qty</label><input type="number" min="0" value="0" class="full"></div>
+          <div class="f"><label style="font-size:12px">Manta Bay book qty</label><input type="number" min="0" value="0" class="full"></div>
+          <div class="f"><label style="font-size:12px">Generic kits qty</label><input type="number" min="0" value="0" class="full"></div>
+          <div class="f"><label style="font-size:12px">Manager kits qty</label><input type="number" min="0" value="0" class="full"></div>
+        </div>
+        <div class="f">
+          <label>Additional items</label>
+          <div class="cg">
+            <label class="ci"><input type="checkbox"> Colbriview pull-up banner</label>
+            <label class="ci"><input type="checkbox"> Manta Bay pull-up banner</label>
+            <label class="ci"><input type="checkbox"> Mini model (Colbriview / Ice Beach)</label>
+            <label class="ci"><input type="checkbox"> RAK map pull-up banner</label>
+          </div>
+        </div>
+        <div class="f"><label>Other branding requirements</label><textarea placeholder="Describe any other branding or material needs..."></textarea></div>
+      </div>
+
+      <!-- C: INTERNATIONAL -->
+      <div class="sub">
+        <div class="sub-hd"><i class="ti ti-world"></i>C — International Roadshow <span class="badge badge-warn">Inform 2–3 weeks prior</span></div>
+        <div class="row2">
+          <div class="f"><label>Country</label><input type="text" class="full" placeholder="Country"></div>
+          <div class="f"><label>City</label><input type="text" class="full" placeholder="City"></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label>Event start date</label><input type="date"></div>
+          <div class="f"><label>Duration (days)</label><input type="number" min="1" placeholder="1"></div>
+        </div>
+        <div class="f">
+          <label>Event type</label>
+          <div class="cg">
+            <label class="ci"><input type="checkbox"> Exhibition</label>
+            <label class="ci"><input type="checkbox"> Roadshow</label>
+            <label class="ci"><input type="checkbox"> Client meet</label>
+            <label class="ci"><input type="checkbox"> Broker meet</label>
+            <label class="ci"><input type="checkbox"> Launch event</label>
+            <label class="ci"><input type="checkbox"> Other</label>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="f"><label>Expected visitors / day</label><input type="number" min="0" placeholder="0"></div>
+          <div class="f">
+            <label>Target audience</label>
+            <div class="cg">
+              <label class="ci"><input type="checkbox"> Investors</label>
+              <label class="ci"><input type="checkbox"> Brokers</label>
+              <label class="ci"><input type="checkbox"> Clients</label>
+              <label class="ci"><input type="checkbox"> Partners</label>
+              <label class="ci"><input type="checkbox"> VIPs</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-lbl">Venue details</div>
+        <div class="f">
+          <label>Venue selected?</label>
+          <div class="rg" id="rg-venue">
+            <div class="rb" onclick="selR('rg-venue',this);showEl('venue-det',this.textContent.trim()==='Yes')">Yes</div>
+            <div class="rb" onclick="selR('rg-venue',this);showEl('venue-det',false)">No</div>
+          </div>
+        </div>
+        <div class="cond" id="venue-det">
+          <div class="f"><label>Venue name & address</label><input type="text" class="full" placeholder="Full venue details"></div>
+          <div class="f">
+            <label>Venue status</label>
+            <div class="rg" id="rg-vstat">
+              <div class="rb" onclick="selR('rg-vstat',this)">Finalized</div>
+              <div class="rb" onclick="selR('rg-vstat',this)">Shortlisted</div>
+              <div class="rb" onclick="selR('rg-vstat',this)">Need assistance</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-lbl">Travel & logistics</div>
+        <div class="row2">
+          <div class="f"><label>Staff traveling (names)</label><input type="text" class="full" placeholder="List staff names"></div>
+          <div class="f">
+            <label>Hotel required?</label>
+            <div class="rg" id="rg-hotel">
+              <div class="rb" onclick="selR('rg-hotel',this)">Yes</div>
+              <div class="rb" onclick="selR('rg-hotel',this)">No</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-lbl">Branding & materials</div>
+        <div class="cg">
+          <label class="ci"><input type="checkbox"> Brochures</label>
+          <label class="ci"><input type="checkbox"> Factsheets</label>
+          <label class="ci"><input type="checkbox"> Booklets</label>
+          <label class="ci"><input type="checkbox"> Pull-up banners</label>
+          <label class="ci"><input type="checkbox"> Booth setup</label>
+          <label class="ci"><input type="checkbox"> Model structure</label>
+          <label class="ci"><input type="checkbox"> Digital screen</label>
+          <label class="ci"><input type="checkbox"> Giveaways</label>
+          <label class="ci"><input type="checkbox"> Open field setup</label>
+          <label class="ci"><input type="checkbox"> Special branding</label>
+        </div>
+
+        <div class="sec-lbl" style="margin-top:1rem">Gift requirements</div>
+        <div class="f">
+          <label>Gifts needed?</label>
+          <div class="rg" id="rg-intlGift">
+            <div class="rb" onclick="selR('rg-intlGift',this);showEl('intl-gift-det',this.textContent.trim()==='Yes')">Yes</div>
+            <div class="rb" onclick="selR('rg-intlGift',this);showEl('intl-gift-det',false)">No</div>
+          </div>
+        </div>
+        <div class="cond" id="intl-gift-det">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="f"><label style="font-size:12px">Generic qty</label><input type="number" min="0" value="0" class="full"></div>
+            <div class="f"><label style="font-size:12px">Managers qty</label><input type="number" min="0" value="0" class="full"></div>
+            <div class="f"><label style="font-size:12px">Owners qty</label><input type="number" min="0" value="0" class="full"></div>
+            <div class="f"><label style="font-size:12px">VIP qty</label><input type="number" min="0" value="0" class="full"></div>
+          </div>
+        </div>
+
+        <div class="sec-lbl">Media coverage</div>
+        <div class="cg">
+          <label class="ci"><input type="checkbox"> Photographer required</label>
+          <label class="ci"><input type="checkbox"> Videographer required</label>
+          <label class="ci"><input type="checkbox"> Social media coverage</label>
+        </div>
+
+        <div class="sec-lbl" style="margin-top:1rem">Optional support</div>
+        <div class="cg">
+          <label class="ci"><input type="checkbox"> Visa support</label>
+          <label class="ci"><input type="checkbox"> Insurance</label>
+          <label class="ci"><input type="checkbox"> Interpreter</label>
+          <label class="ci"><input type="checkbox"> Local staff</label>
+          <label class="ci"><input type="checkbox"> Currency for expenses</label>
+        </div>
+
+        <div class="sec-lbl" style="margin-top:1rem">Local partner information</div>
+        <div class="row2">
+          <div class="f"><label>Partner company</label><input type="text" class="full" placeholder="Company name"></div>
+          <div class="f"><label>Contact person</label><input type="text" class="full" placeholder="Full name"></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label>Phone number</label><input type="tel" class="full" placeholder="+971 ..."></div>
+          <div class="f"><label>Email address</label><input type="email" class="full" placeholder="email@partner.com"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SEASONAL GIFTS ─── -->
+  <div class="cond" id="s-seasonal">
+    <div class="card">
+      <div class="card-hd"><i class="ti ti-snowflake"></i>Seasonal Gifts Request</div>
+      <div class="sec-lbl">Occasion details</div>
+      <div class="f">
+        <label>Occasion<span class="req">*</span></label>
+        <div class="rg" id="rg-occ">
+          <div class="rb" onclick="selR('rg-occ',this);showEl('occ-other',false)">Women's Day</div>
+          <div class="rb" onclick="selR('rg-occ',this);showEl('occ-other',false)">Ramadan</div>
+          <div class="rb" onclick="selR('rg-occ',this);showEl('occ-other',false)">Eid Al Fitr</div>
+          <div class="rb" onclick="selR('rg-occ',this);showEl('occ-other',false)">Eid Al Adha</div>
+          <div class="rb" onclick="selR('rg-occ',this);showEl('occ-other',false)">National Day</div>
+          <div class="rb" onclick="selR('rg-occ',this);showEl('occ-other',true)">Other</div>
+        </div>
+      </div>
+      <div class="cond" id="occ-other">
+        <div class="f"><label>Please specify occasion</label><input type="text" class="full" placeholder="Occasion name"></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label>Company name<span class="req">*</span></label><input type="text" class="full" placeholder="Company name"></div>
+        <div class="f"><label>Number of gifts<span class="req">*</span></label><input type="number" min="1" placeholder="0"></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label>Required delivery date</label><input type="date"></div>
+        <div class="f"><label>Delivery address</label><input type="text" class="full" placeholder="Delivery location or address"></div>
+      </div>
+      <div class="f"><label>Special packaging or branding notes</label><textarea placeholder="Any special requirements for packaging or branding..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- ─── PHOTO / VIDEO SHOOT ─── -->
+  <div class="cond" id="s-media">
+    <div class="card">
+      <div class="card-hd"><i class="ti ti-camera"></i>Photo / Video Shoot Request</div>
+      <div class="sec-lbl">Coverage required</div>
+      <div class="row2">
+        <div class="f">
+          <label>Photographer required?<span class="req">*</span></label>
+          <div class="rg" id="rg-photo">
+            <div class="rb" onclick="selR('rg-photo',this)">Yes</div>
+            <div class="rb" onclick="selR('rg-photo',this)">No</div>
+          </div>
+        </div>
+        <div class="f">
+          <label>Videographer required?<span class="req">*</span></label>
+          <div class="rg" id="rg-video">
+            <div class="rb" onclick="selR('rg-video',this)">Yes</div>
+            <div class="rb" onclick="selR('rg-video',this)">No</div>
+          </div>
+        </div>
+      </div>
+      <div class="sec-lbl">Shoot details</div>
+      <div class="row2">
+        <div class="f"><label>Shoot date<span class="req">*</span></label><input type="date"></div>
+        <div class="f"><label>Shoot time<span class="req">*</span></label><input type="time"></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label>Company / project name<span class="req">*</span></label><input type="text" class="full" placeholder="Name"></div>
+        <div class="f">
+          <label>Duration<span class="req">*</span></label>
+          <select>
+            <option value="">Select duration</option>
+            <option>1 hour</option>
+            <option>2 hours</option>
+            <option>Half day (4 hrs)</option>
+            <option>Full day (8 hrs)</option>
+            <option>Multi-day</option>
+          </select>
+        </div>
+      </div>
+      <div class="f"><label>Shoot location / address</label><input type="text" class="full" placeholder="Full location or site address"></div>
+      <div class="f">
+        <label>Type of content</label>
+        <div class="cg">
+          <label class="ci"><input type="checkbox"> Event coverage</label>
+          <label class="ci"><input type="checkbox"> Property shoot</label>
+          <label class="ci"><input type="checkbox"> Product photography</label>
+          <label class="ci"><input type="checkbox"> Corporate portraits</label>
+          <label class="ci"><input type="checkbox"> Social media content</label>
+          <label class="ci"><input type="checkbox"> Drone footage</label>
+          <label class="ci"><input type="checkbox"> 360 / virtual tour</label>
+        </div>
+      </div>
+      <div class="f">
+        <label>Output format required</label>
+        <div class="cg">
+          <label class="ci"><input type="checkbox"> High-res photos</label>
+          <label class="ci"><input type="checkbox"> Edited short clips</label>
+          <label class="ci"><input type="checkbox"> Full video edit</label>
+          <label class="ci"><input type="checkbox"> Reels / social cuts</label>
+          <label class="ci"><input type="checkbox"> Raw files</label>
+        </div>
+      </div>
+      <div class="f"><label>Brief / script notes</label><textarea placeholder="Describe shoot objectives, key shots needed, or provide a brief..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- ─── REQUESTER DETAILS (always shown on page 2) ─── -->
+  <div class="card" id="reqCard" style="display:none">
+    <div class="card-hd"><i class="ti ti-user"></i>Requester Details</div>
+    <div class="row2">
+      <div class="f"><label>Full name<span class="req">*</span></label><input type="text" class="full" id="req-name" placeholder="Your full name"></div>
+      <div class="f">
+        <label>Department<span class="req">*</span></label>
+        <select id="req-dept">
+          <option value="">Select department</option>
+          <option>Sales</option>
+          <option>Marketing</option>
+          <option>Business Development</option>
+          <option>Customer Relations</option>
+          <option>Operations</option>
+          <option>Management</option>
+          <option>Finance</option>
+          <option>HR</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="f"><label>Contact number<span class="req">*</span></label><input type="tel" class="full" id="req-phone" placeholder="+971 ..."></div>
+      <div class="f"><label>Email address<span class="req">*</span></label><input type="email" class="full" id="req-email" placeholder="your.email@shape.ae"></div>
+    </div>
+    <div class="f">
+      <label>Manager / supervisor name</label>
+      <input type="text" class="full" id="req-mgr" placeholder="Direct manager for approval routing">
+      <div class="inline-note">This person will receive the approval request email.</div>
+    </div>
+    <div class="f"><label>Additional notes</label><textarea placeholder="Any other information for the marketing team..."></textarea></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn" onclick="goP(1)"><i class="ti ti-arrow-left"></i><span>Back</span></button>
+    <button class="btn btn-p" onclick="goP(3)"><span>Review request</span><i class="ti ti-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 3 — REVIEW & SUBMIT
+══════════════════════════════════════════════════ -->
+<div class="page" id="p3">
+  <div class="card">
+    <div class="card-hd"><i class="ti ti-clipboard-check"></i>Review Your Request</div>
+    <div class="warn-note">
+      <i class="ti ti-alert-circle"></i>
+      <span>Please review your submission carefully. Once submitted, your department manager will be notified by email for approval. You will receive a confirmation email with your submission ID and a PDF summary.</span>
+    </div>
+
+    <div class="sec-lbl">Submission summary</div>
+    <div style="background:var(--surface2);border-radius:var(--r);padding:14px 16px;margin-bottom:1.25rem;border:1px solid var(--bd)">
+      <div class="sum-row"><span class="sum-lbl">Request type</span><span class="sum-val" id="sum-type">—</span></div>
+      <div class="sum-row"><span class="sum-lbl">Requester name</span><span class="sum-val" id="sum-name">—</span></div>
+      <div class="sum-row"><span class="sum-lbl">Department</span><span class="sum-val" id="sum-dept">—</span></div>
+      <div class="sum-row"><span class="sum-lbl">Email</span><span class="sum-val" id="sum-email">—</span></div>
+      <div class="sum-row"><span class="sum-lbl">Manager / approver</span><span class="sum-val" id="sum-mgr">—</span></div>
+      <div class="sum-row"><span class="sum-lbl">Submission date & time</span><span class="sum-val" id="sum-dt">—</span></div>
+      <div class="sum-row"><span class="sum-lbl">Submission ID</span><span class="sum-val" id="sum-id" style="color:var(--gold-dk)">—</span></div>
+      <div class="sum-row"><span class="sum-lbl">Status</span><span class="sum-val"><span class="pill pill-pend">Pending approval</span></span></div>
+    </div>
+
+    <div class="sec-lbl">Internal status tracker</div>
+    <div class="tracker">
+      <div class="ts active-ts"><i class="ti ti-send"></i>Submitted</div>
+      <div class="ts"><i class="ti ti-user-check"></i>Manager</div>
+      <div class="ts"><i class="ti ti-speakerphone"></i>Marketing</div>
+      <div class="ts"><i class="ti ti-loader"></i>In progress</div>
+      <div class="ts"><i class="ti ti-circle-check"></i>Completed</div>
+    </div>
+
+    <div class="sec-lbl" style="margin-top:1.25rem">Approval workflow</div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="fd fd-pend"><i class="ti ti-send" style="font-size:14px"></i></div>
+        <div class="flow-txt"><b>Request submitted</b><small>System generates submission ID and timestamps the request</small></div>
+      </div>
+      <div class="flow-item">
+        <div class="fd fd-wait"><i class="ti ti-mail" style="font-size:14px"></i></div>
+        <div class="flow-txt"><b>Email sent to department manager</b><small>Manager receives full summary with Approve / Reject options</small></div>
+      </div>
+      <div class="flow-item">
+        <div class="fd fd-wait"><i class="ti ti-user-check" style="font-size:14px"></i></div>
+        <div class="flow-txt"><b>Manager approval</b><small>Manager reviews and approves or rejects with comments</small></div>
+      </div>
+      <div class="flow-item">
+        <div class="fd fd-wait"><i class="ti ti-speakerphone" style="font-size:14px"></i></div>
+        <div class="flow-txt"><b>Marketing team notified</b><small>Upon approval, the team receives full request details and begins processing</small></div>
+      </div>
+      <div class="flow-item">
+        <div class="fd fd-wait"><i class="ti ti-file-check" style="font-size:14px"></i></div>
+        <div class="flow-txt"><b>Confirmation email to requester</b><small>Includes submission ID, timestamp, approval status, and PDF report</small></div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:.75rem">
+      <i class="ti ti-shield-check" style="font-size:13px;vertical-align:-2px;margin-right:5px"></i>
+      By submitting you confirm all information is accurate and complete. PDF submission reports are generated automatically upon approval.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn" onclick="goP(2)"><i class="ti ti-arrow-left"></i><span>Edit request</span></button>
+    <button class="btn btn-g" onclick="doSubmit()"><i class="ti ti-send"></i><span>Submit request</span></button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 4 — THANK YOU
+══════════════════════════════════════════════════ -->
+<div class="page" id="p4">
+  <div class="card ty">
+    <div class="check-icon"><i class="ti ti-circle-check"></i></div>
+    <h2>Request Submitted Successfully</h2>
+    <p>Your marketing & event support request has been received and logged in the system.</p>
+    <p>Your department manager has been notified and will review your request shortly.</p>
+    <div class="ref-box" id="ref-box">Submission ID: —</div>
+    <div style="font-size:13px;color:var(--t2);margin-bottom:1.75rem;line-height:1.7">
+      A confirmation email with a PDF summary has been sent to your registered email address.<br>
+      You will be notified once your request has been reviewed.
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-label">Status</div><div class="stat-val"><span class="pill pill-pend" style="font-size:12px">Pending</span></div></div>
+      <div class="stat-card"><div class="stat-label">Request type</div><div class="stat-val" style="font-size:13px" id="ty-type">—</div></div>
+      <div class="stat-card"><div class="stat-label">Submitted</div><div class="stat-val" style="font-size:13px" id="ty-date">—</div></div>
+    </div>
+
+    <div class="sec-lbl" style="text-align:left;margin-top:1.75rem">Live status tracker</div>
+    <div class="tracker">
+      <div class="ts active-ts"><i class="ti ti-send"></i>Submitted</div>
+      <div class="ts"><i class="ti ti-user-check"></i>Manager</div>
+      <div class="ts"><i class="ti ti-speakerphone"></i>Marketing</div>
+      <div class="ts"><i class="ti ti-loader"></i>In progress</div>
+      <div class="ts"><i class="ti ti-circle-check"></i>Completed</div>
+    </div>
+
+    <div class="flow" style="text-align:left;margin-top:1rem">
+      <div class="flow-item">
+        <div class="fd fd-done"><i class="ti ti-check" style="font-size:14px"></i></div>
+        <div class="flow-txt"><b>Submitted</b> — request logged in the system</div>
+      </div>
+      <div class="flow-item">
+        <div class="fd fd-pend"><i class="ti ti-clock" style="font-size:14px"></i></div>
+        <div class="flow-txt"><b>Awaiting manager approval</b> — you will be notified by email</div>
+      </div>
+      <div class="flow-item">
+        <div class="fd fd-wait"><i class="ti ti-speakerphone" style="font-size:14px"></i></div>
+        <div class="flow-txt"><b>Marketing team processing</b> — upon manager approval</div>
+      </div>
+      <div class="flow-item">
+        <div class="fd fd-wait"><i class="ti ti-circle-check" style="font-size:14px"></i></div>
+        <div class="flow-txt"><b>Completion & delivery</b> — confirmation sent when done</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:1.75rem;flex-wrap:wrap">
+      <button class="btn btn-p" onclick="resetForm()"><i class="ti ti-plus"></i><span>Submit another request</span></button>
+      <button class="btn" onclick="window.print()"><i class="ti ti-printer"></i><span>Print / save PDF</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="form-footer">
+  &copy; <span id="yr"></span> Shape Real Estate Development &nbsp;·&nbsp; Internal use only &nbsp;·&nbsp; Dubai, UAE
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+let curType = null;
+const typeMap = {
+  breakfast: 'Business Breakfast',
+  gifts: 'Gift Request',
+  roadshow: 'Road Show',
+  seasonal: 'Seasonal Gifts',
+  media: 'Photo / Video Shoot'
+};
+const pageLabels = ['','Step 1 of 4 — Request type','Step 2 of 4 — Request details','Step 3 of 4 — Review & submit','Submitted'];
+const pagePct   = ['','25','60','85','100'];
+
+function goP(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('p' + n).classList.add('active');
+  ['sd1','sd2','sd3','sd4'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.classList.remove('active','done');
+    if (i + 1 < n) el.classList.add('done');
+    else if (i + 1 === n) el.classList.add('active');
+  });
+  document.getElementById('prog').style.width = pagePct[n] + '%';
+  document.getElementById('pLabel').textContent = pageLabels[n];
+  document.getElementById('pPct').textContent = pagePct[n] + '%';
+
+  if (n === 2 && curType) {
+    document.querySelectorAll('.cond[id^="s-"]').forEach(s => s.classList.remove('show'));
+    const sec = document.getElementById('s-' + curType);
+    if (sec) sec.classList.add('show');
+    document.getElementById('reqCard').style.display = 'block';
+  }
+  if (n === 3) buildSummary();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selType(el, type) {
+  document.querySelectorAll('.tc').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+  curType = type;
+  document.getElementById('nb1').disabled = false;
+  document.getElementById('typeErr').classList.remove('show');
+}
+
+function selR(gid, el) {
+  document.querySelectorAll('#' + gid + ' .rb').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function showEl(id, show) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('show', show);
+}
+
+function trigUp(wrap) { wrap.querySelector('input[type=file]').click(); }
+function showFile(inp, targetId) {
+  if (inp.files[0]) {
+    const el = document.getElementById(targetId);
+    if (el) el.textContent = inp.files[0].name + ' (' + Math.round(inp.files[0].size / 1024) + ' KB)';
+  }
+}
+
+function updChar(ta, id) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = Math.min(ta.value.length, 500) + ' / 500';
+}
+
+function genId() {
+  const now = new Date();
+  return 'SHP-' + now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2,'0') + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+}
+
+function buildSummary() {
+  const id = genId();
+  const now = new Date();
+  const dt = now.toLocaleDateString('en-GB', {day:'2-digit',month:'short',year:'numeric'}) +
+             ' · ' + now.toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'});
+  document.getElementById('sum-type').textContent  = typeMap[curType] || '—';
+  document.getElementById('sum-name').textContent  = document.getElementById('req-name')?.value  || '—';
+  document.getElementById('sum-dept').textContent  = document.getElementById('req-dept')?.value  || '—';
+  document.getElementById('sum-email').textContent = document.getElementById('req-email')?.value || '—';
+  document.getElementById('sum-mgr').textContent   = document.getElementById('req-mgr')?.value   || '—';
+  document.getElementById('sum-dt').textContent    = dt;
+  document.getElementById('sum-id').textContent    = id;
+  document.getElementById('sum-id').dataset.id     = id;
+}
+
+function doSubmit() {
+  const id   = document.getElementById('sum-id')?.dataset?.id || genId();
+  const now  = new Date();
+  document.getElementById('ref-box').textContent = 'Submission ID: ' + id;
+  document.getElementById('ty-type').textContent = typeMap[curType] || '—';
+  document.getElementById('ty-date').textContent = now.toLocaleDateString('en-GB', {day:'2-digit',month:'short',year:'numeric'});
+  goP(4);
+}
+
+function resetForm() {
+  curType = null;
+  document.querySelectorAll('.tc').forEach(c => c.classList.remove('sel'));
+  document.querySelectorAll('.rb').forEach(b => b.classList.remove('sel'));
+  document.querySelectorAll('input[type=text], input[type=email], input[type=tel], input[type=number], textarea')
+    .forEach(i => { i.value = i.type === 'number' ? '0' : ''; });
+  document.querySelectorAll('input[type=date], input[type=time]').forEach(i => i.value = '');
+  document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+  document.querySelectorAll('input[type=checkbox]').forEach(c => c.checked = false);
+  document.querySelectorAll('.cond').forEach(c => c.classList.remove('show'));
+  document.getElementById('reqCard').style.display = 'none';
+  document.getElementById('nb1').disabled = true;
+  document.getElementById('typeErr').classList.add('show');
+  goP(1);
+}
+</script>
+</body>
+</html>
